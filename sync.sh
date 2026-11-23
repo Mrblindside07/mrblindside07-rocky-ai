@@ -24,6 +24,7 @@ if [ "$ACTION" = "pull" ]; then
     echo "Pulling latest Rocky AI skills, persona rules, context, and memory from GitHub..."
     git -C "$REPO_DIR" pull --rebase origin main
     ensure_links
+    [ -d "$TARGET_CONFIG_DIR/plugins/antislop/.git" ] && git -C "$TARGET_CONFIG_DIR/plugins/antislop" pull --ff-only || true
     echo "Sync complete! Antigravity & Claude Code are now up to date."
 elif [ "$ACTION" = "push" ]; then
     MSG="${2:-Update Rocky AI skills & config}"

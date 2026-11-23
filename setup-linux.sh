@@ -66,10 +66,41 @@ link_item "$REPO_DIR/CLAUDE.md" "$TARGET_CLAUDE_DIR/CLAUDE.md"
 [ -d "$REPO_DIR/decisions" ] && link_item "$REPO_DIR/decisions" "$TARGET_CONFIG_DIR/decisions"
 [ -f "$REPO_DIR/rules/DESIGN.md" ] && link_item "$REPO_DIR/rules/DESIGN.md" "$TARGET_CONFIG_DIR/DESIGN.md"
 
-# 4. Config & MCP
-echo -e "\n${YELLOW}[4/5] Setting up config.json & MCP servers...${NC}"
+# 4. Config, Plugins & MCP
+echo -e "\n${YELLOW}[4/5] Setting up config.json, Antigravity plugins & MCP servers...${NC}"
 if [ -f "$REPO_DIR/config/config.json" ]; then
     cp "$REPO_DIR/config/config.json" "$TARGET_CONFIG_DIR/config.json"
+fi
+
+# Install antislop plugin if not present
+mkdir -p "$TARGET_CONFIG_DIR/plugins"
+if [ ! -d "$TARGET_CONFIG_DIR/plugins/antislop/.git" ]; then
+    echo "Cloning antislop plugin..."
+    git clone --depth 1 https://github.com/miqdadbadjuber/anti-slop.git "$TARGET_CONFIG_DIR/plugins/antislop" || true
+else
+    git -C "$TARGET_CONFIG_DIR/plugins/antislop" pull --ff-only || true
+fi
+
+# Install marketplace plugins via agy CLI if available
+if command -v agy &> /dev/null; then
+    echo "Installing enabled Antigravity plugins via agy CLI..."
+    for plugin_id in \
+        "antigravity-plugins-official/plugin/android-cli-plugin" \
+        "antigravity-plugins-partners/plugin/canva" \
+        "antigravity-plugins-official/plugin/chrome-devtools-plugin" \
+        "antigravity-plugins-official/plugin/gcalendar" \
+        "antigravity-plugins-official/plugin/gdocs" \
+        "antigravity-plugins-official/plugin/gdrive" \
+        "antigravity-plugins-official/plugin/gmail" \
+        "antigravity-plugins-official/plugin/google-antigravity-sdk" \
+        "antigravity-plugins-official/plugin/gsheets" \
+        "antigravity-plugins-official/plugin/gslides" \
+        "antigravity-plugins-partners/plugin/notion"
+    do
+        agy plugin install "$plugin_id" 2>/dev/null || true
+    done
+else
+    echo -e "${YELLOW}Note: 'agy' CLI not found in PATH. Open Antigravity IDE -> Plugins to sync marketplace plugins.${NC}"
 fi
 
 if [ -f "$REPO_DIR/mcp/mcp_config.linux.json" ]; then
