@@ -61,9 +61,9 @@ link_item "$REPO_DIR/skills" "$TARGET_CLAUDE_DIR/skills"
 link_item "$REPO_DIR/GEMINI.md" "$TARGET_CONFIG_DIR/GEMINI.md"
 link_item "$REPO_DIR/CLAUDE.md" "$TARGET_CONFIG_DIR/CLAUDE.md"
 link_item "$REPO_DIR/CLAUDE.md" "$TARGET_CLAUDE_DIR/CLAUDE.md"
-[ -d "$REPO_DIR/context" ] && link_item "$REPO_DIR/context" "$TARGET_CONFIG_DIR/context"
-[ -d "$REPO_DIR/memory" ] && link_item "$REPO_DIR/memory" "$TARGET_CONFIG_DIR/memory"
-[ -d "$REPO_DIR/decisions" ] && link_item "$REPO_DIR/decisions" "$TARGET_CONFIG_DIR/decisions"
+[ -d "$REPO_DIR/context" ] && link_item "$REPO_DIR/context" "$TARGET_CONFIG_DIR/context" && link_item "$REPO_DIR/context" "$TARGET_CLAUDE_DIR/context"
+[ -d "$REPO_DIR/memory" ] && link_item "$REPO_DIR/memory" "$TARGET_CONFIG_DIR/memory" && link_item "$REPO_DIR/memory" "$TARGET_CLAUDE_DIR/memory"
+[ -d "$REPO_DIR/decisions" ] && link_item "$REPO_DIR/decisions" "$TARGET_CONFIG_DIR/decisions" && link_item "$REPO_DIR/decisions" "$TARGET_CLAUDE_DIR/decisions"
 [ -f "$REPO_DIR/rules/DESIGN.md" ] && link_item "$REPO_DIR/rules/DESIGN.md" "$TARGET_CONFIG_DIR/DESIGN.md"
 
 # 4. Config, Plugins & MCP
@@ -106,6 +106,15 @@ fi
 if [ -f "$REPO_DIR/mcp/mcp_config.linux.json" ]; then
     sed "s|\$HOME|$HOME|g" "$REPO_DIR/mcp/mcp_config.linux.json" > "$TARGET_CONFIG_DIR/mcp_config.json"
     echo -e "${GREEN}OK: Configured mcp_config.json with Linux paths${NC}"
+    # Also sync MCP servers into ~/.claude.json for Claude Code
+    node -e '
+      const fs = require("fs");
+      const cj = process.env.HOME + "/.claude.json";
+      const src = JSON.parse(fs.readFileSync(process.env.HOME + "/.gemini/config/mcp_config.json", "utf8"));
+      const dst = fs.existsSync(cj) ? JSON.parse(fs.readFileSync(cj, "utf8")) : {};
+      dst.mcpServers = { ...(dst.mcpServers || {}), ...(src.mcpServers || {}) };
+      fs.writeFileSync(cj, JSON.stringify(dst, null, 2) + "\n", "utf8");
+    ' 2>/dev/null && echo -e "${GREEN}OK: Synced MCP servers into ~/.claude.json${NC}" || true
 fi
 
 if [ -d "$REPO_DIR/mcp/notion" ] && [ -f "$REPO_DIR/mcp/notion/package.json" ]; then
