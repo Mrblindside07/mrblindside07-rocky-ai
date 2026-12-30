@@ -75,8 +75,9 @@ To save permanently: say "Remember this permanently." Memory + context + decisio
 
 Active skills for development, UI/UX, academic, and engineering:
 - **UI/UX & Design:** `/ui-ux-pro-max`, `/frontend-design`, `/emil-design-eng`, `/ui-styling`, `/design`, `/design-system`, `/slides`, `/video-to-website`
-- **Testing, Security & Code Quality:** `/playwright`, `/cross-browser-check`, `/url-screenshot`, `/site-cloner`, `/ponytail`, `/ponytail-review`, `/ponytail-audit`, `/karpathy-guidelines`, `/sec-scan`, `/sec-harden`, `/sec-fix`
-- **Workflow & Thinking:** `/daily-priorities`, `/grill-me`, `/git-command`, `/skill-builder`
+- **Backend, Database & Languages (ECC):** `/api-design`, `/backend-patterns`, `/database-migrations`, `/postgres-patterns`, `/mysql-patterns`, `/docker-patterns`, `/typescript-patterns`, `/python-patterns`, `/java-coding-standards`, `/laravel-patterns`
+- **Testing, Security & Code Quality:** `/playwright`, `/cross-browser-check`, `/url-screenshot`, `/site-cloner`, `/ponytail`, `/ponytail-review`, `/ponytail-audit`, `/karpathy-guidelines`, `/verification-loop`, `/sec-scan`, `/sec-harden`, `/sec-fix`
+- **Workflow, Context & Token Ops:** `/daily-priorities`, `/grill-me`, `/git-command`, `/skill-builder`, `/search-first`, `/strategic-compact`, `/token-budget-advisor`, `/context-budget`
 - **Academic & Media Analysis:** `/teaching-slides`, `/quiz-auto`, `/document-reader`, `/youtube`, `/remotion-best-practices`
 
 ## Behavioral Guidelines (Karpathy & Ponytail Lazy-Senior-Dev)
