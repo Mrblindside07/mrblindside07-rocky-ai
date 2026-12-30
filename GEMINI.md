@@ -75,7 +75,7 @@ To save permanently: say "Remember this permanently." Memory + context + decisio
 
 Active skills for development, UI/UX, academic, and engineering:
 - **UI/UX & Design:** `/ui-ux-pro-max`, `/frontend-design`, `/emil-design-eng`, `/ui-styling`, `/design`, `/design-system`, `/slides`, `/video-to-website`
-- **Testing & Code Quality:** `/playwright`, `/cross-browser-check`, `/url-screenshot`, `/site-cloner`, `/ponytail`, `/ponytail-review`, `/ponytail-audit`, `/karpathy-guidelines`
+- **Testing, Security & Code Quality:** `/playwright`, `/cross-browser-check`, `/url-screenshot`, `/site-cloner`, `/ponytail`, `/ponytail-review`, `/ponytail-audit`, `/karpathy-guidelines`, `/sec-scan`, `/sec-harden`, `/sec-fix`
 - **Workflow & Thinking:** `/daily-priorities`, `/grill-me`, `/git-command`, `/skill-builder`
 - **Academic & Media Analysis:** `/teaching-slides`, `/quiz-auto`, `/document-reader`, `/youtube`, `/remotion-best-practices`
 
